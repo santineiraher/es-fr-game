@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verbos ES → FR — Presente</title>
+<meta name="description" content="Aprende verbos en presente de indicativo (español → francés) con flashcards, niveles y repaso espaciado.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#243447">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ES→FR">
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  margin: 0;
+  background: #eef1f4;
+  color: #1a1a1a;
+  text-align: center;
+}
+header {
+  background: #243447;
+  color: #fff;
+  padding: 16px 12px 20px;
+}
+header h1 { margin: 0 0 12px; font-size: 1.35rem; font-weight: 600; }
+.nav-btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 10px; }
+button {
+  margin: 0;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+.primary { background: #3498db; color: #fff; }
+.primary:hover { background: #2980b9; }
+.secondary { background: #e8ecf0; color: #243447; }
+.secondary:hover { background: #dde3ea; }
+.nav-btns button.active { outline: 2px solid #fff; outline-offset: 2px; }
+.container { padding: 16px; max-width: 900px; margin: 0 auto; }
+.hidden { display: none !important; }
+.muted { color: #5c6b7a; font-weight: 400; font-size: 0.9em; }
+
+/* Flashcards */
+.card {
+  width: min(320px, 92vw);
+  height: 190px;
+  margin: 24px auto;
+  perspective: 1000px;
+}
+.inner {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.55s;
+  transform-style: preserve-3d;
+  position: relative;
+}
+.flipped { transform: rotateY(180deg); }
+.face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  padding: 16px;
+  backface-visibility: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,.08);
+}
+.back {
+  transform: rotateY(180deg);
+  background: #3498db;
+  color: #fff;
+}
+
+/* Lista */
+.list .verb {
+  background: #fff;
+  margin: 8px auto;
+  padding: 12px 16px;
+  border-radius: 10px;
+  max-width: 520px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  box-shadow: 0 1px 4px rgba(0,0,0,.06);
+}
+#search {
+  padding: 10px 12px;
+  width: min(420px, 92vw);
+  margin-top: 8px;
+  border: 1px solid #cfd8e3;
+  border-radius: 8px;
+}
+
+/* Referencia */
+.ref-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.ref-toolbar input, .ref-toolbar select {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #cfd8e3;
+}
+.table-wrap {
+  overflow-x: auto;
+  text-align: left;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,.06);
+}
+table.ref-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+.ref-table th, .ref-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #e8ecf0;
+}
+.ref-table th {
+  background: #f0f3f7;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.ref-table tr:hover td { background: #fafbfc; }
+
+/* Juego */
+.game-panel {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 2px 16px rgba(0,0,0,.07);
+  text-align: left;
+}
+.game-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.game-row label { font-size: 0.9rem; color: #3d4f63; }
+#gameLevelSelect {
+  flex: 1;
+  min-width: 200px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #cfd8e3;
+}
+.game-stats {
+  font-size: 0.95rem;
+  color: #3d4f63;
+  margin-bottom: 12px;
+}
+.game-lead { font-size: 1.05rem; line-height: 1.5; margin: 0 0 12px; }
+.game-cloze { font-size: 1.1rem; line-height: 1.6; margin: 8px 0; }
+.blank { border-bottom: 2px solid #3498db; padding: 0 4px; }
+#gameAnswer {
+  width: 100%;
+  max-width: 420px;
+  padding: 12px 14px;
+  font-size: 1.05rem;
+  border-radius: 8px;
+  border: 1px solid #cfd8e3;
+}
+.game-actions { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+.game-feedback { margin-top: 14px; min-height: 1.5em; font-size: 1rem; }
+.game-feedback.ok { color: #1e8449; }
+.game-feedback.bad { color: #c0392b; }
+#gameMcq { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-start; }
+.game-mcq-btn { flex: 1 1 40%; min-width: 120px; text-align: center; }
+details.person-map { margin: 16px auto; max-width: 520px; text-align: left; font-size: 0.9rem; }
+details.person-map summary { cursor: pointer; color: #3498db; }
+.help-box {
+  background: #f7f9fb;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-top: 14px;
+  font-size: 0.88rem;
+  color: #3d4f63;
+  text-align: left;
+}
+
+/* Repaso (SRS) */
+.srs-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.srs-stat {
+  background: #f7f9fb;
+  border-radius: 10px;
+  padding: 10px 12px;
+  text-align: center;
+}
+.srs-stat .lab { font-size: 0.75rem; color: #5c6b7a; text-transform: uppercase; letter-spacing: 0.04em; }
+.srs-stat .val { font-size: 1.4rem; font-weight: 700; color: #243447; }
+.srs-stat.due .val { color: #c0392b; }
+.srs-stat.learning .val { color: #d35400; }
+.srs-stat.young .val { color: #2980b9; }
+.srs-stat.mature .val { color: #1e8449; }
+.srs-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+  vertical-align: middle;
+  margin-right: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.srs-tag-new { background: #e7f1fa; color: #2057a0; }
+.srs-tag-review { background: #fde7e3; color: #a72b1c; }
+.srs-data-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #e8ecf0;
+}
+.srs-data-row .secondary { font-size: 0.85rem; padding: 8px 12px; }
+.srs-data-row label.file-btn {
+  display: inline-block;
+  background: #e8ecf0;
+  color: #243447;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.srs-data-row label.file-btn:hover { background: #dde3ea; }
+.srs-data-row input[type="file"] { display: none; }
+.danger { background: #c0392b; color: #fff; }
+.danger:hover { background: #a93226; }
+
+/* Progreso */
+.progress-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.progress-hard {
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px 18px;
+  box-shadow: 0 2px 12px rgba(0,0,0,.06);
+  margin-bottom: 14px;
+  text-align: left;
+}
+.progress-hard h3 { margin: 0 0 8px; font-size: 1rem; color: #243447; }
+.progress-hard ul { margin: 0; padding-left: 20px; font-size: 0.92rem; }
+.progress-hard li { margin: 4px 0; }
+.progress-bucket {
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+.bucket-new { color: #5c6b7a; }
+.bucket-learning { color: #d35400; }
+.bucket-young { color: #2980b9; }
+.bucket-mature { color: #1e8449; }
+#progressTable { font-size: 0.85rem; }
+#progressTable th { background: #f0f3f7; position: sticky; top: 0; z-index: 1; }
+#progressTable th, #progressTable td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #e8ecf0;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Verbos español → francés · Presente de indicativo</h1>
+  <div class="nav-btns">
+    <button type="button" class="primary active" data-mode="flashcardMode">Flashcards</button>
+    <button type="button" class="secondary" data-mode="listMode">Lista</button>
+    <button type="button" class="secondary" data-mode="refMode">Referencia</button>
+    <button type="button" class="secondary" data-mode="gameMode">Juego</button>
+    <button type="button" class="secondary" data-mode="srsMode">Repaso</button>
+    <button type="button" class="secondary" data-mode="progressMode">Progreso</button>
+  </div>
+  <div id="searchRow">
+    <input id="search" type="search" placeholder="Buscar en lista (ES / FR)…" autocomplete="off">
+  </div>
+</header>
+
+<div class="container">
+
+<div id="flashcardMode">
+  <div class="card" id="cardTap">
+    <div id="cardInner" class="inner">
+      <div class="face" id="front"></div>
+      <div class="face back" id="back"></div>
+    </div>
+  </div>
+  <button type="button" class="secondary" id="btnPrev">Anterior</button>
+  <button type="button" class="secondary" id="btnNext">Siguiente</button>
+  <button type="button" class="primary" id="btnRand">Al azar</button>
+</div>
+
+<div id="listMode" class="list hidden"></div>
+
+<div id="refMode" class="hidden">
+  <p class="muted" style="margin-top:0">Tabla de estudio: mismos datos que el juego (100 verbos).</p>
+  <div class="ref-toolbar">
+    <input id="refSearch" type="search" placeholder="Filtrar…" autocomplete="off">
+    <select id="refGroupFilter" aria-label="Filtrar por grupo">
+      <option value="">Todos los grupos</option>
+      <option value="regular_er">1er grupo (-er)</option>
+      <option value="regular_re">2e grupo (-re)</option>
+      <option value="regular_ir">2e grupo (-ir)</option>
+      <option value="irregular">Irregulares</option>
+    </select>
+  </div>
+  <div class="table-wrap">
+    <table class="ref-table">
+      <thead>
+        <tr>
+          <th>Español</th>
+          <th>Infinitivo FR</th>
+          <th>Grupo</th>
+          <th>je</th>
+          <th>tu</th>
+          <th>il/elle</th>
+          <th>nous</th>
+          <th>vous</th>
+          <th>ils/elles</th>
+        </tr>
+      </thead>
+      <tbody id="refTableBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<div id="gameMode" class="hidden">
+  <div class="game-panel">
+    <div class="game-row">
+      <label for="gameLevelSelect">Nivel</label>
+      <select id="gameLevelSelect"></select>
+    </div>
+    <p id="gameLevelLabel" class="game-stats"></p>
+    <p class="game-stats">Racha: <strong id="gameStreak">0</strong> / objetivo <strong id="gameStreakTarget">0</strong> · Aciertos: <strong id="gameScore">0</strong></p>
+    <label class="muted" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+      <input type="checkbox" id="accentStrict"> Acentos estrictos (debe coincidir con é, è, ç, etc.)
+    </label>
+    <div id="gamePrompt"></div>
+    <input id="gameAnswer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Forma en francés…">
+    <div id="gameMcq" class="hidden"></div>
+    <div class="game-actions">
+      <button type="button" class="primary" id="gameCheck">Comprobar</button>
+      <button type="button" class="secondary" id="gameNext">Siguiente</button>
+    </div>
+    <div id="gameFeedback" class="game-feedback"></div>
+    <p id="gameUnlockNote" class="game-feedback ok"></p>
+  </div>
+  <details class="person-map">
+    <summary>Personas (francés ↔ español)</summary>
+    <ul>
+      <li><strong>je</strong> — yo</li>
+      <li><strong>tu</strong> — tú</li>
+      <li><strong>il / elle / on</strong> — él / ella / uno</li>
+      <li><strong>nous</strong> — nosotros / nosotras</li>
+      <li><strong>vous</strong> — vosotros / ustedes (o usted)</li>
+      <li><strong>ils / elles</strong> — ellos / ellas</li>
+    </ul>
+  </details>
+  <div class="help-box">
+    <strong>Construcciones:</strong> según el nivel verás el infinitivo en francés, solo la pista en español, frases con hueco o elección múltiple.
+    Tras desbloquear niveles, elige otro en el desplegable. La racha se reinicia al cambiar de nivel.
+  </div>
+</div>
+
+<div id="srsMode" class="hidden">
+  <div class="game-panel">
+    <p class="muted" style="margin-top:0">
+      Repaso espaciado: el sistema recuerda tus errores y te muestra los verbos que más te cuestan justo cuando estás a punto de olvidarlos.
+    </p>
+    <div class="srs-stats-grid">
+      <div class="srs-stat due"><div class="lab">Vencidos</div><div class="val" id="srsDue">0</div></div>
+      <div class="srs-stat learning"><div class="lab">Aprendiendo</div><div class="val" id="srsLearning">0</div></div>
+      <div class="srs-stat young"><div class="lab">Jóvenes</div><div class="val" id="srsYoung">0</div></div>
+      <div class="srs-stat mature"><div class="lab">Dominados</div><div class="val" id="srsMature">0</div></div>
+      <div class="srs-stat"><div class="lab">Racha</div><div class="val" id="srsStreak">0</div></div>
+    </div>
+    <label class="muted" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+      <input type="checkbox" id="accentStrictSrs"> Acentos estrictos (debe coincidir con é, è, ç, etc.)
+    </label>
+    <div id="srsPrompt"></div>
+    <input id="srsAnswer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Forma en francés…">
+    <div id="srsMcq" class="hidden"></div>
+    <div class="game-actions">
+      <button type="button" class="primary" id="srsCheck">Comprobar</button>
+      <button type="button" class="secondary" id="srsNext">Siguiente</button>
+    </div>
+    <div id="srsFeedback" class="game-feedback"></div>
+    <div class="srs-data-row">
+      <button type="button" class="secondary" id="srsExport">Exportar progreso</button>
+      <label class="file-btn" for="srsImportInput">Importar progreso</label>
+      <input type="file" id="srsImportInput" accept="application/json,.json">
+      <button type="button" class="danger" id="srsReset">Borrar progreso</button>
+    </div>
+  </div>
+  <div class="help-box">
+    <strong>Cómo funciona:</strong> cada par <em>verbo + persona</em> avanza por 6 cajas. Al acertar sube de caja y vuelve a aparecer más tarde
+    (10 min → 1 día → 3 días → 7 → 16 → 35). Al fallar vuelve a la primera caja y reaparece en 1 minuto. Así te enfocas en lo que de verdad te cuesta.
+  </div>
+</div>
+
+<div id="progressMode" class="hidden">
+  <div class="progress-summary">
+    <div class="srs-stat due"><div class="lab">Vencidos</div><div class="val" id="progressDue">0</div></div>
+    <div class="srs-stat learning"><div class="lab">Aprendiendo</div><div class="val" id="progressLearning">0</div></div>
+    <div class="srs-stat young"><div class="lab">Jóvenes</div><div class="val" id="progressYoung">0</div></div>
+    <div class="srs-stat mature"><div class="lab">Dominados</div><div class="val" id="progressMature">0</div></div>
+    <div class="srs-stat"><div class="lab">Practicados</div><div class="val" id="progressTotal">0</div></div>
+  </div>
+  <div class="progress-hard">
+    <h3>Tus 10 verbos más difíciles</h3>
+    <ul id="progressHardList"></ul>
+  </div>
+  <div class="table-wrap">
+    <table class="ref-table" id="progressTable">
+      <thead>
+        <tr>
+          <th>Español</th>
+          <th>Infinitivo FR</th>
+          <th>Estado</th>
+          <th>Personas dominadas</th>
+          <th>Fallos</th>
+        </tr>
+      </thead>
+      <tbody id="progressTableBody"></tbody>
+    </table>
+  </div>
+</div>
+
+</div>
+
+<script src="js/conjugate.js"></script>
+<script src="js/verbs-data.js"></script>
+<script src="js/srs.js"></script>
+<script src="js/flashcards.js"></script>
+<script src="js/game.js"></script>
+<script>
+(function () {
+  const raw = window.VERBOS_RAW_VERBS || [];
+  const expanded = [];
+  for (let i = 0; i < raw.length; i++) {
+    try {
+      expanded.push(window.VerbosConjugate.expandVerb(raw[i]));
+    } catch (err) {
+      console.error("Verb expand error index " + i, raw[i], err);
+    }
+  }
+  window.VERBOS_VERBS_EXPANDED = expanded;
+
+  function setActiveNav(modeId) {
+    document.querySelectorAll(".nav-btns button").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-mode") === modeId);
+    });
+  }
+
+  function showMode(modeId) {
+    window.VerbosGame.setMode(modeId);
+    document.getElementById("searchRow").style.display = modeId === "listMode" ? "" : "none";
+    setActiveNav(modeId);
+  }
+
+  document.querySelectorAll(".nav-btns button").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      showMode(btn.getAttribute("data-mode"));
+    });
+  });
+
+  document.getElementById("cardTap").addEventListener("click", function () {
+    window.VerbosFlashcards.flipCard();
+  });
+  document.getElementById("btnPrev").addEventListener("click", function () {
+    window.VerbosFlashcards.prevCard();
+  });
+  document.getElementById("btnNext").addEventListener("click", function () {
+    window.VerbosFlashcards.nextCard();
+  });
+  document.getElementById("btnRand").addEventListener("click", function () {
+    window.VerbosFlashcards.randomCard();
+  });
+  document.getElementById("search").addEventListener("input", function () {
+    window.VerbosFlashcards.filterList();
+  });
+
+  window.VerbosFlashcards.initFlashcards(expanded);
+  window.VerbosGame.initGame(expanded);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("service-worker.js").catch(function (err) {
+        console.warn("Service worker registration failed:", err);
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
